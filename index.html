@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我的windows · 个人主页</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+  :root{
+    --bg1:#dceefb;
+    --bg2:#f3faff;
+    --card:#ffffff;
+    --text:#1c2733;
+    --sub:#5f6f7d;
+    --muted:#8aa0ae;
+    --blue:#2b9de6;
+    --blue-soft:#e8f4fd;
+    --line:#e3edf3;
+    --radius:20px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 45%,#ffffff 100%);
+    color:var(--text);
+    font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.7;
+    overflow-x:hidden;
+    min-height:100vh;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 18px;}
+
+  /* ===== 顶部 ===== */
+  .topbar{
+    display:flex;align-items:center;gap:12px;
+    padding:20px 18px 10px;max-width:720px;margin:0 auto;
+  }
+  .topbar .mini-avatar{
+    width:44px;height:44px;border-radius:14px;object-fit:cover;
+    border:2px solid #fff;box-shadow:0 4px 12px rgba(43,157,230,.25);
+  }
+  .topbar .site-name{font-size:20px;font-weight:900;}
+
+  /* ===== 资料卡片 ===== */
+  .card{
+    background:var(--card);border-radius:var(--radius);
+    box-shadow:0 10px 30px rgba(70,130,170,.12);
+    padding:22px;margin:14px 0;
+    transition:transform .25s ease,box-shadow .25s ease;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(70,130,170,.18);}
+  .profile{display:flex;gap:18px;}
+  .profile .avatar{
+    width:96px;height:96px;border-radius:18px;object-fit:cover;flex:none;
+    border:3px solid var(--blue-soft);
+  }
+  .profile .info{flex:1;min-width:0;}
+  .profile .name{font-size:26px;font-weight:900;letter-spacing:.5px;}
+
+  .stats{display:flex;align-items:center;margin:20px 0 4px;}
+  .stat{flex:1;text-align:center;}
+  .stat .v{font-size:24px;font-weight:900;color:var(--blue);}
+  .stat .k{font-size:12px;color:var(--muted);margin-top:2px;}
+  .stat + .stat{border-left:1px solid var(--line);}
+
+  /* ===== 平台按钮 ===== */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;}
+  .plat{
+    height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:10px;
+    color:#fff;font-weight:700;font-size:15px;text-decoration:none;
+    opacity:0;transform:translateY(14px);animation:platIn .5s ease forwards;
+    transition:transform .18s ease,box-shadow .18s ease;
+  }
+  .grid .plat:nth-child(1){animation-delay:.10s;}
+  .grid .plat:nth-child(2){animation-delay:.20s;}
+  .grid .plat:nth-child(3){animation-delay:.30s;}
+  .grid .plat:nth-child(4){animation-delay:.40s;}
+  .grid .plat:nth-child(5){animation-delay:.50s;}
+  .grid .plat:nth-child(6){animation-delay:.60s;}
+  @keyframes platIn{to{opacity:1;transform:none;}}
+  .plat:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.22);}
+  .plat:active{transform:scale(.97);}
+  .plat .picon{
+    width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.22);
+    display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;
+  }
+  .plat.ks1{background:linear-gradient(135deg,#ff6a00,#ff3d00);}
+  .plat.ks2{background:linear-gradient(135deg,#ff8a3d,#ff6a2b);}
+  .plat.bili{background:linear-gradient(135deg,#fb7299,#00a1d6);}
+  .plat.gh{background:linear-gradient(135deg,#24292f,#111518);}
+  .plat.qq{background:linear-gradient(135deg,#12b7f5,#0a8fd6);}
+  .plat.mail{background:linear-gradient(135deg,#7c8aa0,#5a6a80);}
+
+  /* ===== 公告栏 ===== */
+  .notice{border-left:4px solid var(--blue);}
+
+  /* ===== 最近作品 ===== */
+  .section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+  .section-head h3{font-size:17px;font-weight:900;}
+  .work{
+    background:var(--blue-soft);border-radius:14px;overflow:hidden;
+    text-decoration:none;color:var(--text);
+    transition:transform .18s ease,box-shadow .18s ease;
+  }
+  .work:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(70,130,170,.2);}
+  .work .video{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#000;}
+  .work .info{padding:10px 12px 12px;}
+  .work .t{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .work .m{font-size:12px;color:var(--muted);margin-top:2px;}
+  .notice h3{font-size:17px;font-weight:900;margin-bottom:12px;}
+  .notice ul{list-style:none;}
+  .notice li{font-size:14px;color:var(--sub);margin:8px 0;}
+  .notice li b{color:var(--text);font-weight:500;}
+  .notice a{color:var(--blue);text-decoration:none;word-break:break-all;}
+
+  /* ===== 页脚 ===== */
+  footer{padding:26px 18px 34px;text-align:center;color:var(--muted);font-size:12px;}
+  footer .flinks{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin-top:8px;}
+  footer .flinks a{color:var(--sub);text-decoration:none;}
+
+  /* ===== 动画 ===== */
+  .blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.55;z-index:-1;pointer-events:none;}
+  .blob.b1{width:260px;height:260px;background:#bcd9f5;top:-60px;right:-60px;animation:drift 12s ease-in-out infinite;}
+  .blob.b2{width:220px;height:220px;background:#dceffd;bottom:-40px;left:-50px;animation:drift 14s ease-in-out infinite reverse;}
+  @keyframes drift{0%,100%{transform:translate(0,0);}50%{transform:translate(20px,24px);}}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.in{opacity:1;transform:none;}
+  .hero-el{opacity:0;transform:translateY(18px);animation:heroIn .6s ease forwards;}
+  @keyframes heroIn{to{opacity:1;transform:none;}}
+  @keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+  .profile .avatar{
+    animation:floaty 4s ease-in-out infinite;
+    box-shadow:0 0 0 4px var(--blue-soft),0 10px 24px rgba(43,157,230,.28);
+  }
+  .profile .name{animation:heroIn .6s ease .25s both;}
+
+  .notice li{opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .4s ease;}
+  .reveal.in .notice li,.reveal.in li{opacity:1;transform:none;}
+  .notice li:nth-child(1){transition-delay:.10s;}
+  .notice li:nth-child(2){transition-delay:.20s;}
+  .notice li:nth-child(3){transition-delay:.30s;}
+
+  @media (max-width:480px){
+    .profile{flex-direction:column;align-items:flex-start;}
+    .profile .avatar{width:84px;height:84px;}
+    .profile .name{font-size:22px;}
+    .stat .v{font-size:20px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+
+<!-- ===== 顶部 ===== -->
+<div class="topbar hero-el" style="animation-delay:.1s;">
+  <img class="mini-avatar" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EtH5b56A3ocANNx2fHbc3QpVnbd" alt="我的windows 头像">
+  <div class="site-name">我的windows</div>
+</div>
+
+<div class="wrap">
+
+  <!-- ===== 资料卡片 ===== -->
+  <section class="card profile reveal">
+    <img class="avatar" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EtH5b56A3ocANNx2fHbc3QpVnbd" alt="我的windows 头像">
+    <div class="info">
+      <div class="name">我的windows</div>
+      <div class="stats">
+        <div class="stat"><div class="v" data-count="703">0</div><div class="k">粉丝数</div></div>
+        <div class="stat"><div class="v" data-count="4613">0</div><div class="k">关注</div></div>
+        <div class="stat"><div class="v" data-count="1885">0</div><div class="k">获赞</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 平台入口 ===== -->
+  <section class="card reveal">
+    <div class="grid">
+      <a class="plat ks1" href="https://v.kuaishou.com/Ke6ZZmdz" onclick="openApp('kwai://profile/1581536585','https://v.kuaishou.com/Ke6ZZmdz',event)">
+        <span class="picon">快</span><span>快手一号</span>
+      </a>
+      <a class="plat ks2" href="https://v.kuaishou.com/KSPXq035" onclick="openApp('kwai://profile/5296813196','https://v.kuaishou.com/KSPXq035',event)">
+        <span class="picon">快</span><span>快手二号</span>
+      </a>
+      <a class="plat bili" href="https://search.bilibili.com/upuser?keyword=%E6%88%91%E7%9A%84windows" onclick="openApp('bilibili://search/?keyword=%E6%88%91%E7%9A%84windows','https://search.bilibili.com/upuser?keyword=%E6%88%91%E7%9A%84windows',event)">
+        <span class="picon">B</span><span>哔哩哔哩</span>
+      </a>
+      <a class="plat gh" href="https://github.com/1695969079" target="_blank" rel="noopener noreferrer">
+        <span class="picon">G</span><span>GitHub</span>
+      </a>
+      <a class="plat qq" href="mqq://im/chat?chat_type=wpa&uin=1695969079&version=1&src_type=web" onclick="copyText('1695969079','QQ 号已复制：1695969079')">
+        <span class="picon">Q</span><span>QQ</span>
+      </a>
+      <a class="plat mail" href="mailto:1695969079@qq.com" onclick="openApp('mailto:1695969079@qq.com','https://mail.qq.com',event)">
+        <span class="picon">邮</span><span>邮箱</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== 最近作品 ===== -->
+  <section class="card reveal">
+    <div class="section-head">
+      <h3>🎬 最近作品</h3>
+    </div>
+    <div class="work">
+      <video class="video" controls preload="metadata"
+        poster="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JVadb2vvuo5ZQyxGShzcUTv9nzh"
+        src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TOr3bbIhOopFMQxr6fUcPR5GnOc"></video>
+      <div class="info"><div class="t">测试鲁大师病毒</div><div class="m">4034 次播放</div></div>
+    </div>
+  </section>
+
+  <!-- ===== 公告栏 ===== -->
+  <section class="card notice reveal">
+    <h3>📢 公告栏</h3>
+    <ul>
+      <li>欢迎关注！OwO</li>
+      <li>邮箱：<a href="mailto:1695969079@qq.com" onclick="copyText('1695969079@qq.com','邮箱已复制：1695969079@qq.com')">1695969079@qq.com</a></li>
+      <li>广西百色 · 2015.11.1 出生 · 天蝎座 · 11 岁</li>
+    </ul>
+  </section>
+
+</div>
+
+<!-- ===== 页脚 ===== -->
+<footer class="reveal">
+  <div>© 2026 我的windows · 本页面由我自己搭的</div>
+</footer>
+
+<script>
+  // 优先唤起手机上的 App，没装/被拦截时再打开网页版
+  function openApp(scheme, web, ev){
+    if(ev) ev.preventDefault();
+    var hidden = false;
+    var onVis = function(){ if(document.hidden) hidden = true; };
+    document.addEventListener('visibilitychange', onVis);
+    try { location.href = scheme; } catch(e){}
+    setTimeout(function(){
+      document.removeEventListener('visibilitychange', onVis);
+      if(!hidden && web){ window.open(web, '_blank'); }
+    }, 1200);
+  }
+
+  // 数字滚动动画
+  function countUp(el){
+    var target = parseInt(el.dataset.count, 10);
+    var start = null; var dur = 900;
+    function step(ts){
+      if(!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      el.textContent = Math.floor(target * p);
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  // 入场动画
+  (function(){
+    var els = document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){
+      els.forEach(function(e){ e.classList.add('in'); });
+      els.forEach(function(e){ e.querySelectorAll('.v[data-count]').forEach(countUp); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          en.target.classList.add('in');
+          en.target.querySelectorAll('.v[data-count]').forEach(countUp);
+          io.unobserve(en.target);
+        }
+      });
+    },{threshold:.12});
+    els.forEach(function(e){ io.observe(e); });
+  })();
+
+  function copyText(text, tip){
+    var done = function(){ alert(tip); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e){ alert('复制失败，请手动记下：' + text); }
+      document.body.removeChild(ta);
+    }
+  }
+</script>
+</body>
+</html>
